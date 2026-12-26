@@ -1,6 +1,7 @@
 package me.tbrk.uhc;
 
 import org.bukkit.GameMode;
+import org.bukkit.Keyed;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.Tag;
@@ -21,6 +22,7 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Recipe;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -199,6 +201,17 @@ public final class FeatureListener implements Listener {
         out.addUnsafeEnchantment(Enchantment.EFFICIENCY, cfg().getInt("features.craft-efficiency", 4));
         out.addUnsafeEnchantment(Enchantment.FORTUNE, cfg().getInt("features.craft-fortune", 2));
         e.getInventory().setResult(out);
+    }
+
+    /** Resep Golden Head hanya sah kalau kepalanya kepala pemain yang mati (bukan golden head atau kepala lain). */
+    @EventHandler
+    public void onPrepareGoldenHead(PrepareItemCraftEvent e) {
+        Recipe r = e.getRecipe();
+        if (!(r instanceof Keyed k) || !k.getKey().equals(plugin.recipes().goldenHeadKey())) return;
+        for (ItemStack it : e.getInventory().getMatrix()) {
+            if (GoldenHead.isVictimHead(plugin, it)) return;
+        }
+        e.getInventory().setResult(null);
     }
 
     // ---------- Golden Head ----------

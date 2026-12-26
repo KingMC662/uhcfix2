@@ -6,6 +6,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
+import org.bukkit.inventory.ShapelessRecipe;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,8 +17,15 @@ public final class RecipeManager {
     private final TBRKUHC plugin;
     private final List<NamespacedKey> keys = new ArrayList<>();
 
+    private final NamespacedKey goldenHeadKey;
+
     public RecipeManager(TBRKUHC plugin) {
         this.plugin = plugin;
+        this.goldenHeadKey = new NamespacedKey(plugin, "golden_head_craft");
+    }
+
+    public NamespacedKey goldenHeadKey() {
+        return goldenHeadKey;
     }
 
     public void register() {
@@ -50,10 +58,17 @@ public final class RecipeManager {
             add(r, key);
         }
 
+        if (plugin.getConfig().getBoolean("recipes.golden-head", true)) {
+            ShapelessRecipe r = new ShapelessRecipe(goldenHeadKey, GoldenHead.create(plugin, 1));
+            r.addIngredient(Material.PLAYER_HEAD);
+            r.addIngredient(Material.GOLDEN_APPLE);
+            add(r, goldenHeadKey);
+        }
+
         for (Player p : Bukkit.getOnlinePlayers()) discover(p);
     }
 
-    private void add(ShapedRecipe r, NamespacedKey key) {
+    private void add(org.bukkit.inventory.Recipe r, NamespacedKey key) {
         if (Bukkit.addRecipe(r)) keys.add(key);
     }
 

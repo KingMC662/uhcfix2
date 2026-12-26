@@ -25,6 +25,7 @@ public final class TBRKUHC extends JavaPlugin {
     private TeamChat teamChat;
     private WorldManager worlds;
     private SpectatorItem spectatorItem;
+    private RecipeBook recipeBook;
     private AutoCloseable glow;
 
     @Override
@@ -42,6 +43,7 @@ public final class TBRKUHC extends JavaPlugin {
         teamChat = new TeamChat(this);
         worlds = new WorldManager(this);
         spectatorItem = new SpectatorItem(this);
+        recipeBook = new RecipeBook(this);
         boards = new BoardManager(this);
 
         UHCCommand uhc = new UHCCommand(this);
@@ -57,6 +59,7 @@ public final class TBRKUHC extends JavaPlugin {
         getServer().getPluginManager().registerEvents(teamUi, this);
         getServer().getPluginManager().registerEvents(teamChat, this);
         getServer().getPluginManager().registerEvents(spectatorItem, this);
+        getServer().getPluginManager().registerEvents(recipeBook, this);
 
         boards.start();
         teamUi.start();
@@ -110,6 +113,7 @@ public final class TBRKUHC extends JavaPlugin {
     public TeamChat teamChat() { return teamChat; }
     public WorldManager worlds() { return worlds; }
     public SpectatorItem spectatorItem() { return spectatorItem; }
+    public RecipeBook recipeBook() { return recipeBook; }
 
     // ---------- teks: MiniMessage + kode warna & ----------
 

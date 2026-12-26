@@ -7,6 +7,7 @@ import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 import org.bukkit.persistence.PersistentDataType;
@@ -42,6 +43,28 @@ public final class GoldenHead {
         meta.getPersistentDataContainer().set(key(plugin), PersistentDataType.BYTE, (byte) 1);
         item.setItemMeta(meta);
         return item;
+    }
+
+    /** Kepala pemain yang mati: bisa dicraft dengan 1 golden apple menjadi Golden Head. */
+    public static ItemStack victimHead(TBRKUHC plugin, Player victim) {
+        ItemStack item = new ItemStack(Material.PLAYER_HEAD);
+        SkullMeta meta = (SkullMeta) item.getItemMeta();
+        meta.setOwningPlayer(victim);
+        meta.displayName(TBRKUHC.mm("<yellow>Kepala " + TBRKUHC.esc(victim.getName()))
+                .decoration(TextDecoration.ITALIC, false));
+        meta.lore(List.<Component>of(
+                TBRKUHC.mm("<gray>Craft dengan 1 golden apple").decoration(TextDecoration.ITALIC, false),
+                TBRKUHC.mm("<gray>untuk jadi Golden Head").decoration(TextDecoration.ITALIC, false)
+        ));
+        meta.getPersistentDataContainer().set(new NamespacedKey(plugin, "victim_head"), PersistentDataType.BYTE, (byte) 1);
+        item.setItemMeta(meta);
+        return item;
+    }
+
+    public static boolean isVictimHead(TBRKUHC plugin, ItemStack item) {
+        if (item == null || item.getType() != Material.PLAYER_HEAD || !item.hasItemMeta()) return false;
+        return item.getItemMeta().getPersistentDataContainer()
+                .has(new NamespacedKey(plugin, "victim_head"), PersistentDataType.BYTE);
     }
 
     public static boolean is(TBRKUHC plugin, ItemStack item) {

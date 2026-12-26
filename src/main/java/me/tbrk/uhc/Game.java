@@ -187,6 +187,7 @@ public final class Game {
         resetPlayer(p);
         p.teleport(lobby());
         plugin.roles().giveSelector(p);
+        plugin.recipeBook().give(p);
         plugin.teamUi().refresh(id);
         return null;
     }
@@ -289,6 +290,7 @@ public final class Game {
         p.setGameMode(GameMode.SURVIVAL);
         p.teleport(lobby());
         plugin.spectatorItem().give(p);
+        plugin.recipeBook().give(p);
         p.sendMessage(plugin.prefixed("<yellow>Match sedang berlangsung. Kamu menunggu di lobby. "
                 + "Pakai item <white>Spectator Match<yellow> untuk menonton."));
     }
@@ -450,6 +452,7 @@ public final class Game {
             p.removePotionEffect(PotionEffectType.SLOWNESS);
             p.removePotionEffect(PotionEffectType.JUMP_BOOST);
             applyNightVision(p);
+            plugin.recipeBook().give(p);
             plugin.teamUi().refresh(u);
             plugin.roles().giveKit(p);
             if (heads > 0) {

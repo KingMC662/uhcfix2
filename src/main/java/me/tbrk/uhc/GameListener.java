@@ -56,8 +56,11 @@ public final class GameListener implements Listener {
 
         e.getDrops().removeIf(i -> plugin.roles().isSelector(i) || plugin.teamUi().isTeamItem(i));
 
-        if (plugin.getConfig().getBoolean("golden-head.drop-on-death", true)) {
+        if (plugin.getConfig().getBoolean("death-drops.golden-head", false)) {
             e.getDrops().add(GoldenHead.create(plugin, 1));
+        }
+        if (plugin.getConfig().getBoolean("death-drops.player-head", true)) {
+            e.getDrops().add(GoldenHead.victimHead(plugin, victim));
         }
 
         String v = TBRKUHC.esc(victim.getName());
